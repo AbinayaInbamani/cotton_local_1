@@ -30,7 +30,7 @@ def load_lookup(_con, table):
         return {description: int(row_id) for description, row_id in cur.fetchall()}
 
 
-con = get_connection()
+con = st.session_state.conn
 
 try:
     STATES = load_lookup(con, "STATE")
